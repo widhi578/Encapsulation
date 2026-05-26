@@ -23,6 +23,22 @@ public class PenampilLog : PenyimpanLog
         }
         Console.WriteLine("\n=============================================");
     }
+
+    public void HapusRiwayatLog(string KunciEnkripsiLog)
+    {
+        Console.WriteLine("[MEMPROSES...] Mencoba menghapus riwayat log...");
+
+        // meminta bantuan class induk (Program 1) untuk mengecek sandi
+        if (VerifikasiAdmin(KunciEnkripsiLog) == true)
+        {
+            DaftarLog.Clear(); // hapus log (Karena protected, ini diizinkan)
+            Console.WriteLine("[SUKSES] Akses Diterima! Seluruh riwayat log telah dihapus.");
+        }
+        else
+        {
+            Console.WriteLine("[DITOLAK] Sandi Salah! Anda tidak memiliki izin untuk menghapus log.");
+        }
+    }
 }
 
 class Program
@@ -39,5 +55,15 @@ class Program
 
         // menampilkan data
         aplikasiPenampil.TampilkanKeLayar();
+
+        Console.WriteLine();
+        Console.WriteLine("=== VERIFIKASI HAPUS DATA LOG ===");
+        Console.Write("Masukkan sandi admin untuk hapus log: ");
+        string inputSandi = Console.ReadLine();
+        
+        // mencoba hapus data
+        aplikasiPenampil.HapusRiwayatLog(inputSandi);
+
+        Console.ReadKey();
     }
 }

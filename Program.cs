@@ -10,6 +10,19 @@ public class PenyimpanLog
     // 2. Private
     private string KunciEnkripsiLog = "Admin123";
 
+    // Method untuk verifikasi admin (akses private)
+    public bool VerifikasiAdmin(string inputSandi)
+    {
+        if (inputSandi == KunciEnkripsiLog)
+        {
+            return true; // Sandi Benar
+        }
+        else
+        {
+            return false; // Sandi Salah
+        }
+    }
+
     // 3. Protected
     protected List<string> DaftarLog = new List<string>();
 
